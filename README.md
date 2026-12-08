@@ -1,100 +1,109 @@
-# AI operating system for two companies
+# AI Operating Architecture
 
-I run two companies, KNS Solutions and KANS Group, with a system of AI agents spread across five platforms: Claude (claude.ai and Cowork), Claude Code, ChatGPT and Codex, and Google Gemini (Gemini 4 Neon). Claude Code is the core: most of the agents, skills, memory, hooks and production pipelines live there. Each platform has its own agents, folders and job. The agents share one set of rules, and work is checked by a different AI from the one that made it before it reaches me.
+A founder-directed operating model that coordinates three AI environments across enterprise technology contracting, SaaS development and media production.
 
-This repo describes how the system is built. The code and agent files that can be public are in the linked repos. Company data, client quotes, prompts that hold product content, and credentials stay private.
+Katherine Setaro is the founder, architect and decision-maker. OpenAI, Anthropic and Google Gemini each hold a defined business function, and no single platform is the central operating system.
 
-| Company | What it is | What the AI system does for it |
-|---|---|---|
-| **KNS Solutions** ([getkns-solutions.com](https://getkns-solutions.com)) | Sources high-compute AI infrastructure for highly regulated environments (federal, enterprise and healthcare). Verified SDVOSB, WOSB and VOSB | Federal solicitation analysis and quotations, RFQ tracking, website updates, LinkedIn marketing, company governance |
-| **KANS Group: KANSIQ** ([kansiq.com](https://www.kansiq.com)) | Platform and digital products that help small businesses and creators win partnerships with larger companies | Daily short-form video, market research, outbound sales agent, platform build (pre-launch) |
-| **KANS Group: BF Beauty** ([bestfriendbeauty.skin](https://bestfriendbeauty.skin)) | Korean skincare store | Product-verified social content and store work. **BF Beauty Studio**, its creative and marketing arm, runs campaign creative, short-form video, product storytelling and AI-assisted production |
-
-## How the platforms divide the work
+## Architecture
 
 ```mermaid
 flowchart TB
-    K([Me: approve, steer, say "post"])
-
-    subgraph CL[Claude]
-        P[claude.ai Projects<br/>one per company<br/>scheduled tasks]
-        CW[Cowork<br/>research, copy, direction]
-    end
-
-    subgraph CC[Claude Code]
-        COS[Chief of Staff<br/>orchestrator]
-        AG[11 specialist agents<br/>research, copy, B-roll,<br/>build, publish, sales]
-        QA[Independent checker agents<br/>video QA, ambient QA]
-        MEM[(Memory files,<br/>rules hooks,<br/>work board)]
-        COS --> AG --> QA
-        MEM -.-> COS
-    end
-
-    subgraph GPT[ChatGPT and Codex]
-        GKNS[KNS: RFQ GPT,<br/>quote template,<br/>governance]
-        GLI[LinkedIn<br/>marketing agent]
-        CDX[Codex: one folder and<br/>AGENTS.md per company,<br/>checker agent]
-    end
-
-    subgraph GEM[Google Gemini 4 Neon]
-        GC[Checker agent<br/>reviews Claude and<br/>ChatGPT output]
-        GYT[YouTube<br/>automation]
-    end
-
-    subgraph GEN[Generation and compute]
-        VID[Video: Higgsfield, RunComfy,<br/>Kie, LTX on Modal, Wan2GP]
-        GPU[Modal GPUs: RIFE,<br/>Real-ESRGAN, Demucs, FLUX]
-        VO[Voice and music:<br/>Fish Audio, ACE-Step]
-    end
-
-    H[Harvey<br/>outbound sales agent]
-
-    CL --> K
-    CC --> GC
-    GPT --> GC
-    GC --> K
-    AG --> GEN
-    CC --> H
+    F["<b>Katherine Setaro</b><br/>Founder, architect<br/>and decision-maker"]
+    F --> O["<b>OpenAI</b><br/>Business Operations &<br/>Enterprise Intelligence"]
+    F --> A["<b>Anthropic</b><br/>Application Development &<br/>Technical Execution"]
+    F --> G["<b>Google Gemini</b><br/>Research, Optimization &<br/>Independent Verification"]
+    O --> O1["KNS Solutions operations<br/>Federal solicitations, RFQs<br/>Technology sourcing<br/>Strategy and B2B marketing<br/>Codex and agent workflows"]
+    A --> A1["KANSIQ SaaS platform<br/>Persistent memory, files<br/>Chief of Staff, subagents<br/>Media production<br/>GPU workflows and QA"]
+    G --> G1["YouTube operations, SEO<br/>Market research<br/>Technical research<br/>ChatGPT and Claude review<br/>Secondary QA"]
 ```
 
-| Platform | Its job in the system |
+## Commercial applications
+
+| Company | Business | Status |
+|---|---|---|
+| **[KNS Solutions](https://www.getkns-solutions.com)** | Enterprise technology contracting, AI infrastructure sourcing and AI-enabled federal business operations. Certified SDVOSB, WOSB and VOSB. | Live |
+| **[KANSIQ](https://www.kansiq.com)** | Website and digital products for small businesses and creators pursuing partnerships with larger companies, with a proprietary AI-powered SaaS platform. | Website and products: live<br>SaaS platform: built, pre-launch |
+| **[BF Beauty Studio](https://www.youtube.com/@bfbeautystudio)** | Monetized YouTube channel with approximately 10,000 subscribers. AI-enabled production of long-form ambient streaming video and YouTube Shorts. | Live |
+
+## Operational scale
+
+The architecture supports a founder-directed, multi-brand AI production and marketing operation that delivers approximately 30 original content deliverables each week.
+
+| Brand | Production cadence | Weekly volume |
+|---|---|---|
+| **BF Beauty Studio** | Two distinct long-form ambient streaming videos and one YouTube Short daily | 21 |
+| **KANSIQ** | One original carousel or Reel daily, distributed across multiple social platforms | 7 |
+| **KNS Solutions** | Two LinkedIn thought leadership posts weekly, focused primarily on applied AI, emerging AI technologies, enterprise technology and AI infrastructure | 2 |
+| **Total** | Original content, excluding cross-platform distribution | **Approximately 30** |
+
+| Capability | Role in the operation |
 |---|---|
-| **claude.ai Projects** | One project per company, each with its own instructions and files. Scheduled tasks run a daily post, a Monday and Friday brief built from competitor ads in the Meta Ads Library, and a KNS content line by NAICS code. |
-| **Claude Code** | The core of the system and the production floor. A Chief of Staff agent hands work to 11 specialist agents and sends every finished piece to a checker agent that did not make it. Hooks put the house rules into every message and block destructive commands. Agents keep their own memory (60+ files) and a work board where every job needs a proof file. About 15 connected apps (Shopify, Drive, Gmail, Canva, Gamma, Figma, Apollo, Meta Ads, Tavily, Zapier, Composio and others). |
-| **Claude Cowork** | Researcher, copywriter and director for content, working from handoff briefs and separate instructions for each company. |
-| **ChatGPT** | The KNS side of the business: a custom GPT for RFQ tracking, visibility and submission (an MCP connection for it is planned), solicitation analysis and quotations for high-end compute for federal agencies, and company governance. A separate LinkedIn marketing agent handles posts and media. Deep Research built the five buyer personas for the KANSIQ platform. |
-| **Codex** | One folder per company, each with its own AGENTS.md and current-project file. A checker agent reviews every KNS deliverable before I see it. It also runs the Squarespace update process (backup and preview first) and a LinkedIn tracker that keeps its own JSON history and dashboard. |
-| **Google Gemini** | Runs on [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon), Google's newest model (released November 18, 2026). It is the checker across platforms: it reviews Claude's and ChatGPT's work, including from the browser side panel next to Claude and ChatGPT on the web. It is also the workhorse for YouTube automation. |
-| **Generation tools** | Video from Higgsfield, RunComfy, Kie, LTX on Modal and Wan2GP (my own deployment on Modal), assembled with ffmpeg, Remotion and the Claude Code video toolkit. GPU jobs on Modal. Fish Audio voice and ACE-Step music. |
-| **Harvey** | Outbound sales agent ([ethanplusai/harvey](https://github.com/ethanplusai/harvey), MIT) that I customized: several sending mailboxes, Apollo imports, a credential vault in Docker and a watchdog. |
+| **Specialized agents** | Research, copywriting, production and review are assigned to dedicated agents. |
+| **Multimodal production** | Video, image, voice, music and written content are produced within one operation. |
+| **Automated workflows** | Repeatable pipelines carry content from brief to finished asset. |
+| **Independent quality assurance** | Review is separate from production. |
+| **Platform-specific optimization** | Format, length and search metadata are adapted to each channel. |
 
-## Design rules that hold on every platform
+## The three environments
 
-1. **Three AIs before me.** Work made on one platform is checked by an agent that did not make it, and then by Gemini. By the time something reaches me it has been through three models.
-2. **One honesty rule, written into each platform.** No product, claim, price or number goes out unless it was checked against a primary source (the live store, the official site, the solicitation). Claude reads it in CLAUDE.md, Codex reads it in AGENTS.md, and each claude.ai project has it in its instructions.
-3. **Companies never mix.** Each company has its own project, folder, rules file and brand files on every platform. KNS federal work never feeds KANSIQ content.
-4. **Agents own their memory.** Memory files, the work board and the LinkedIn tracker are kept up by the agents, so I am not the administrator.
-5. **The right model for each job.** Stronger models review and cheaper ones produce. Paid generation follows a fixed order from cheapest up, with a spend cap per run and a pre-flight check before money is spent.
-6. **Nothing goes live without me.** Agents stage finished work. Publishing, sending a quote or emailing a prospect needs my explicit yes.
+### OpenAI: Business Operations & Enterprise Intelligence
 
-## Where to see the pieces
+- KNS Solutions business operations and governance
+- Federal solicitation analysis, RFQ management and enterprise technology sourcing
+- AI infrastructure and highly regulated procurement environments
+- Business strategy, market intelligence and B2B marketing
+- Codex technical execution and specialized agent workflows
 
-| Repo | What it shows |
+### Anthropic: Application Development & Technical Execution
+
+- Claude Code as the primary development and media production environment
+- KANSIQ SaaS platform development, persistent memory, file management and AI-enabled application architecture
+- Chief of Staff orchestration with specialized subagents
+- Automated marketing and short-form media production
+- Complex file processing, long-form video engineering, GPU workflows and independent quality assurance
+
+### Google Gemini: Research, Optimization & Independent Verification
+
+- YouTube operations and SEO optimization
+- Market and technical research
+- Independent cross-platform verification of ChatGPT and Claude outputs
+- Secondary quality assurance and technical validation
+
+## Governance
+
+| Principle | Application |
 |---|---|
-| [multi-agent-content-ops](https://github.com/katherinesetaro/multi-agent-content-ops) | The Claude Code content team: Chief of Staff skill, specialist and checker agent definitions, the rules hook and the ffmpeg guard hook |
-| [seamless-loop-video](https://github.com/katherinesetaro/seamless-loop-video) | Ambient video pipeline: optical-flow loops, GPU jobs on Modal, a streaming-spec gate and automated QA |
-| [short-form-video-pipeline](https://github.com/katherinesetaro/short-form-video-pipeline) | Short and reel builders: voice with fallback, word-timed captions, safe-zone checks, image-to-video client with a spend cap |
-| [reverse-context](https://github.com/katherinesetaro/reverse-context) | Turns a repo or website into context an LLM can work from |
-| [applied-ai-portfolio](https://github.com/katherinesetaro/applied-ai-portfolio) | Case studies for each project with its status (live, pre-launch, in development) |
+| **Executive authority** | Publication and client quotations require founder approval. |
+| **Independent verification** | Work is reviewed by an agent or platform other than the one that produced it. |
+| **Source integrity** | Product, company and market claims are validated against primary sources. |
+| **Business separation** | Each company has its own context, instructions and brand standards. |
+| **Resource control** | Models are selected for capability and cost, with spending limits on paid generation. |
 
-## What is not here, and why
+## Technology stack
 
-- Federal quotations, solicitation files and client data (KNS).
-- Prompts and files that contain the content of paid products.
-- The KANSIQ platform source (private, pre-launch).
-- Harvey prospect lists and targeting.
-- API keys and account details. They live in environment variables and a vault, never in files.
+| Layer | In production | Experimental or fallback |
+|---|---|---|
+| **AI environments** | ChatGPT, Codex, Claude Code, Google Gemini | |
+| **Orchestration** | Claude Code subagents, skills, hooks and persistent memory; AGENTS.md instructions in Codex; MCP | |
+| **Integrations** | Shopify, Google Drive, Gmail, Canva, Figma, Gamma, Apollo, Meta Ads, Tavily, Zapier, Composio | |
+| **Application** | Next.js, Vercel, Supabase, Squarespace, Shopify | |
+| **Video generation** | Higgsfield (Wan 3.0) | Kie (Kling 2.6), RunComfy, LTX and Wan2GP on Modal |
+| **Music and voice** | Stable Audio 3.0, ACE-Step 1.5, Fish Audio | edge-tts |
+| **Images** | FLUX.2, Qwen-Edit | |
+| **GPU processing** | Modal, RIFE v4.25, Demucs | Real-ESRGAN |
+| **Media engineering** | FFmpeg, OpenCV, Remotion, Playwright, faster-whisper | |
+| **Business development** | [Harvey](https://github.com/ethanplusai/harvey) (MIT, by Ethan Rogers), customized | |
 
-## Status
+## Related repositories
 
-Running daily as of December 2026. Platform pieces still in progress: the MCP connection for the RFQ GPT, and the KANSIQ platform (pre-launch).
+| Repository | Capability demonstrated |
+|---|---|
+| [multi-agent-content-ops](https://github.com/katherinesetaro/multi-agent-content-ops) | Agent orchestration, governance controls and independent review |
+| [seamless-loop-video](https://github.com/katherinesetaro/seamless-loop-video) | Long-form video engineering and GPU workflows |
+| [short-form-video-pipeline](https://github.com/katherinesetaro/short-form-video-pipeline) | Automated short-form production |
+| [reverse-context](https://github.com/katherinesetaro/reverse-context) | Context engineering for technical and market research |
+| [applied-ai-portfolio](https://github.com/katherinesetaro/applied-ai-portfolio) | Commercial case studies |
+
+## Confidentiality
+
+Federal quotations, client data, proprietary product content and the KANSIQ platform source remain private.
